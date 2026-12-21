@@ -1,10 +1,13 @@
 // Studio Arham Architects demo website
-// Mobile menu, animated counters, project filter, testimonial slider, contact form.
+// Mobile menu, animated counters, project filter, cost estimator,
+// FAQ accordion, testimonial slider, contact form.
 
 document.addEventListener("DOMContentLoaded", function () {
   setupMobileMenu();
   setupCounters();
   setupProjectFilter();
+  setupEstimator();
+  setupFaq();
   setupSlider();
   setupContactForm();
 });
@@ -95,6 +98,107 @@ function setupProjectFilter() {
 
       if (noResults) {
         noResults.hidden = visibleCount !== 0;
+      }
+    });
+  });
+}
+
+function setupEstimator() {
+  var form = document.getElementById("estimatorForm");
+  if (!form) return;
+
+  var typeInput = document.getElementById("estimateType");
+  var areaInput = document.getElementById("estimateArea");
+  var result = document.getElementById("estimateResult");
+  var rangeEl = document.getElementById("estimateRange");
+  var detailEl = document.getElementById("estimateDetail");
+
+  // Rough demo rates in PKR per square foot.
+  var rates = {
+    residential: { label: "Residential", low: 4500, high: 6500 },
+    commercial: { label: "Commercial", low: 5500, high: 8000 },
+    interior: { label: "Interior", low: 2500, high: 4500 }
+  };
+
+  var money = new Intl.NumberFormat("en-PK", {
+    style: "currency",
+    currency: "PKR",
+    maximumFractionDigits: 0
+  });
+
+  function setError(input, errorId, message) {
+    var errorEl = document.getElementById(errorId);
+    if (errorEl) errorEl.textContent = message;
+    input.classList.toggle("invalid", Boolean(message));
+    return !message;
+  }
+
+  function validateType() {
+    if (!rates[typeInput.value]) {
+      return setError(typeInput, "estimateTypeError", "Please select a project type.");
+    }
+    return setError(typeInput, "estimateTypeError", "");
+  }
+
+  function validateArea() {
+    var area = Number(areaInput.value);
+    if (!areaInput.value.trim() || !isFinite(area) || area <= 0) {
+      return setError(areaInput, "estimateAreaError", "Please enter an area greater than zero.");
+    }
+    if (area > 1000000) {
+      return setError(areaInput, "estimateAreaError", "Please enter an area up to 1,000,000 square feet.");
+    }
+    return setError(areaInput, "estimateAreaError", "");
+  }
+
+  typeInput.addEventListener("change", validateType);
+  areaInput.addEventListener("blur", validateArea);
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    result.hidden = true;
+
+    var checks = [validateType(), validateArea()];
+    if (!checks.every(Boolean)) {
+      var firstInvalid = form.querySelector(".invalid");
+      if (firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    var rate = rates[typeInput.value];
+    var area = Number(areaInput.value);
+    var lowTotal = Math.round(area * rate.low);
+    var highTotal = Math.round(area * rate.high);
+
+    rangeEl.textContent = money.format(lowTotal) + " to " + money.format(highTotal);
+    detailEl.textContent =
+      rate.label + " project, " + area.toLocaleString("en-PK") +
+      " square feet at " + money.format(rate.low) + " to " +
+      money.format(rate.high) + " per square foot.";
+    result.hidden = false;
+  });
+}
+
+function setupFaq() {
+  var buttons = document.querySelectorAll(".faq-question");
+  if (!buttons.length) return;
+
+  function closeItem(button) {
+    var panel = document.getElementById(button.getAttribute("aria-controls"));
+    button.setAttribute("aria-expanded", "false");
+    if (panel) panel.hidden = true;
+  }
+
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      var panel = document.getElementById(button.getAttribute("aria-controls"));
+      var willOpen = button.getAttribute("aria-expanded") !== "true";
+
+      buttons.forEach(closeItem);
+
+      if (willOpen && panel) {
+        button.setAttribute("aria-expanded", "true");
+        panel.hidden = false;
       }
     });
   });

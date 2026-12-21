@@ -28,6 +28,8 @@
         <a href="#services">Services</a>
         <a href="#projects">Projects</a>
         <a href="#process">Process</a>
+        <a href="#estimator">Estimator</a>
+        <a href="#faq">FAQ</a>
         <a href="#testimonials">Clients</a>
         <a href="#contact" class="nav-cta">Start a Project</a>
       </nav>
@@ -259,6 +261,122 @@
       </div>
     </section>
 
+    <section class="section" id="estimator">
+      <div class="container estimator-grid">
+        <div>
+          <p class="eyebrow">Project Cost Estimator</p>
+          <h2>Get a rough idea of cost.</h2>
+          <p>
+            Pick a project type and enter the covered area. You will see a
+            rough cost range in PKR. It helps with early planning only.
+          </p>
+          <p class="estimator-note">
+            This is a rough demo estimate only. Real cost depends on design,
+            materials, structure and site conditions. A proper estimate comes
+            after drawings and a site visit.
+          </p>
+        </div>
+
+        <form class="estimator-form" id="estimatorForm" novalidate>
+          <label>
+            Project type
+            <select id="estimateType">
+              <option value="">Select a project type</option>
+              <option value="residential">Residential</option>
+              <option value="commercial">Commercial</option>
+              <option value="interior">Interior</option>
+            </select>
+            <small class="field-error" id="estimateTypeError"></small>
+          </label>
+
+          <label>
+            Covered area in square feet
+            <input type="number" id="estimateArea" min="1" step="any" inputmode="decimal" placeholder="e.g. 2000">
+            <small class="field-error" id="estimateAreaError"></small>
+          </label>
+
+          <button type="submit" class="btn btn-primary btn-full">Estimate Cost</button>
+
+          <div class="estimate-result" id="estimateResult" hidden aria-live="polite">
+            <span class="estimate-label">Estimated range</span>
+            <strong id="estimateRange"></strong>
+            <span id="estimateDetail"></span>
+            <small>Rough demo estimate only. Not a quotation.</small>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="faq">
+      <div class="container faq-wrap">
+        <p class="eyebrow center">Common Questions</p>
+        <h2 class="center">Frequently Asked Questions</h2>
+        <p class="section-lead center">Short answers before you start a project.</p>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>
+              <button class="faq-question" id="faqButton1" aria-expanded="false" aria-controls="faqPanel1">
+                How long does a house design usually take?
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faqPanel1" role="region" aria-labelledby="faqButton1" hidden>
+              <p>Most house designs take four to eight weeks. Time depends on plot size, revisions and approval drawings.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-question" id="faqButton2" aria-expanded="false" aria-controls="faqPanel2">
+                Do you visit the site before designing?
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faqPanel2" role="region" aria-labelledby="faqButton2" hidden>
+              <p>Yes. We check plot size, road access, sun direction and nearby buildings before the first plan.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-question" id="faqButton3" aria-expanded="false" aria-controls="faqPanel3">
+                Can you design within a fixed budget?
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faqPanel3" role="region" aria-labelledby="faqButton3" hidden>
+              <p>Yes. Share your budget early. We plan area, structure and finishes around it and flag costly choices clearly.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-question" id="faqButton4" aria-expanded="false" aria-controls="faqPanel4">
+                Do you help during construction?
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faqPanel4" role="region" aria-labelledby="faqButton4" hidden>
+              <p>Yes. We do regular site checks, answer contractor questions and help keep the build close to the drawings.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-question" id="faqButton5" aria-expanded="false" aria-controls="faqPanel5">
+                What do you need from me to start?
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faqPanel5" role="region" aria-labelledby="faqButton5" hidden>
+              <p>Plot location and size, family or business needs, rough budget and any style examples you like.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="testimonials">
       <div class="container">
         <p class="eyebrow center">Client Words</p>
@@ -378,6 +496,8 @@
         <a href="#about">About</a>
         <a href="#services">Services</a>
         <a href="#projects">Projects</a>
+        <a href="#estimator">Estimator</a>
+        <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>

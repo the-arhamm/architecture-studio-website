@@ -1,4 +1,17 @@
+<div align="center">
+
 # Studio Arham Architects
+
+Architecture studio website built with HTML, CSS and JavaScript.
+
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-2E7D32?style=flat-square&logo=githubpages&logoColor=white)](https://the-arhamm.github.io/architecture-studio-website/)
+
+**[Open the live demo](https://the-arhamm.github.io/architecture-studio-website/)**
+
+</div>
 
 A demo website for Studio Arham Architects, a fictional architecture studio based in Faisalabad, Pakistan.
 
@@ -12,6 +25,8 @@ This is a portfolio project. The studio, its projects and its clients are made u
 - Services. Residential design, commercial buildings, interior design and renovation
 - Projects section with six project cards and category filters
 - Process section with four steps
+- Project cost estimator with a rough PKR range and input validation
+- FAQ section with an accessible accordion, one answer open at a time
 - Testimonials slider with previous and next buttons
 - Contact form with validation and a success message
 - Footer with the demo note
