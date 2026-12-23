@@ -1,11 +1,12 @@
 // Studio Arham Architects demo website
-// Mobile menu, animated counters, project filter, cost estimator,
-// FAQ accordion, testimonial slider, contact form.
+// Mobile menu, animated counters, project filter, project detail modal,
+// cost estimator, FAQ accordion, testimonial slider, contact form.
 
 document.addEventListener("DOMContentLoaded", function () {
   setupMobileMenu();
   setupCounters();
   setupProjectFilter();
+  setupProjectModal();
   setupEstimator();
   setupFaq();
   setupSlider();
@@ -100,6 +101,136 @@ function setupProjectFilter() {
         noResults.hidden = visibleCount !== 0;
       }
     });
+  });
+}
+
+function setupProjectModal() {
+  var backdrop = document.getElementById("projectModalBackdrop");
+  var modal = document.getElementById("projectModal");
+  var closeBtn = document.getElementById("projectModalClose");
+  var artEl = document.getElementById("projectModalArt");
+  var categoryEl = document.getElementById("projectModalCategory");
+  var titleEl = document.getElementById("projectModalTitle");
+  var locationEl = document.getElementById("projectModalLocation");
+  var yearEl = document.getElementById("projectModalYear");
+  var descriptionEl = document.getElementById("projectModalDescription");
+  var cards = document.querySelectorAll(".project-card[data-project]");
+  if (!backdrop || !modal || !closeBtn || !cards.length) return;
+
+  var projects = {
+    "canal-view-residence": {
+      title: "Canal View Residence",
+      category: "Residential",
+      location: "Faisalabad",
+      year: "2025",
+      description: "A 10 marla family home planned around a shaded central courtyard, so every room gets daylight without direct summer heat. The roof terrace faces the canal and works as an evening sitting space for the family. Brick screens on the front keep privacy while letting air move through the house."
+    },
+    "kohinoor-business-hub": {
+      title: "Kohinoor Business Hub",
+      category: "Commercial",
+      location: "Faisalabad",
+      year: "2024",
+      description: "A four storey office building with a glass front, flexible floor plates and basement parking. Each floor can be split into smaller offices or kept as one open workspace as tenants change. A shaded entrance court gives visitors a clear place to arrive and wait."
+    },
+    "warm-minimal-living-room": {
+      title: "Warm Minimal Living Room",
+      category: "Interior",
+      location: "Lahore",
+      year: "2025",
+      description: "A calm family living room built from oak panels, soft lighting and low furniture. Storage is hidden inside the panelled wall so the room stays clear and easy to clean. Warm neutral colours keep the space bright during the day and relaxed at night."
+    },
+    "brick-courtyard-house": {
+      title: "Brick Courtyard House",
+      category: "Residential",
+      location: "Multan",
+      year: "2024",
+      description: "An exposed brick home designed for Multan heat, with deep verandas shading every outer wall. Rooms open onto a central courtyard that pulls cooler air through the house in the evening. Thick brick walls slow down heat during the day and need very little maintenance."
+    },
+    "city-mart-retail-block": {
+      title: "City Mart Retail Block",
+      category: "Commercial",
+      location: "Gujranwala",
+      year: "2023",
+      description: "A retail block with ground floor shops behind a wide shaded walkway, so customers can browse out of the sun. Upper floors hold offices and storage with a separate entrance from the side street. Large sign bands and clear shopfronts keep every unit easy to find."
+    },
+    "cafe-terracotta": {
+      title: "Cafe Terracotta",
+      category: "Interior",
+      location: "Islamabad",
+      year: "2025",
+      description: "A small cafe interior shaped by arches, clay tones and hanging lights. Booth seating along the arched wall gives groups privacy, while loose tables near the counter suit quick coffee visits. Terracotta tiles and lime washed walls keep the room warm without heavy decoration."
+    }
+  };
+
+  var lastCard = null;
+
+  function isOpen() {
+    return !backdrop.hidden;
+  }
+
+  function openModal(card) {
+    var project = projects[card.getAttribute("data-project")];
+    if (!project) return;
+
+    lastCard = card;
+    titleEl.textContent = project.title;
+    categoryEl.textContent = project.category;
+    locationEl.textContent = project.location;
+    yearEl.textContent = project.year;
+    descriptionEl.textContent = project.description;
+
+    var cardArt = card.querySelector(".project-art");
+    var artClass = "";
+    if (cardArt) {
+      cardArt.classList.forEach(function (name) {
+        if (name.indexOf("art-") === 0) artClass = name;
+      });
+    }
+    artEl.className = "modal-art" + (artClass ? " " + artClass : "");
+
+    backdrop.hidden = false;
+    document.body.classList.add("modal-open");
+    closeBtn.focus();
+  }
+
+  function closeModal() {
+    if (!isOpen()) return;
+    backdrop.hidden = true;
+    document.body.classList.remove("modal-open");
+    if (lastCard) lastCard.focus();
+  }
+
+  cards.forEach(function (card) {
+    card.addEventListener("click", function () {
+      openModal(card);
+    });
+
+    card.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " " || event.key === "Spacebar") {
+        event.preventDefault();
+        openModal(card);
+      }
+    });
+  });
+
+  closeBtn.addEventListener("click", closeModal);
+
+  backdrop.addEventListener("click", function (event) {
+    if (event.target === backdrop) closeModal();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (!isOpen()) return;
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeModal();
+    } else if (event.key === "Tab") {
+      // The close button is the only focusable element in the modal,
+      // so keep focus on it while the modal is open.
+      event.preventDefault();
+      closeBtn.focus();
+    }
   });
 }
 

@@ -155,7 +155,7 @@
       <div class="container">
         <p class="eyebrow center">Selected Work</p>
         <h2 class="center">Recent Projects</h2>
-        <p class="section-lead center">Use the filters to see work by type.</p>
+        <p class="section-lead center">Use the filters to see work by type. Select a project to see more detail.</p>
 
         <div class="filter-bar" role="group" aria-label="Filter projects">
           <button class="filter-btn active" data-filter="all">All</button>
@@ -165,63 +165,69 @@
         </div>
 
         <div class="projects-grid" id="projectsGrid">
-          <article class="project-card" data-category="residential">
+          <article class="project-card" data-category="residential" data-project="canal-view-residence" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="projectModal" aria-label="View details for Canal View Residence">
             <div class="project-art art-house-one" aria-hidden="true"><span class="art-shape"></span></div>
             <div class="project-body">
               <span class="project-tag">Residential</span>
               <h3>Canal View Residence</h3>
               <p>A 10 marla family home with a shaded courtyard and a roof terrace.</p>
               <span class="project-meta">Faisalabad, 2025</span>
+              <span class="project-more" aria-hidden="true">View details &rarr;</span>
             </div>
           </article>
 
-          <article class="project-card" data-category="commercial">
+          <article class="project-card" data-category="commercial" data-project="kohinoor-business-hub" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="projectModal" aria-label="View details for Kohinoor Business Hub">
             <div class="project-art art-office" aria-hidden="true"><span class="art-shape"></span></div>
             <div class="project-body">
               <span class="project-tag">Commercial</span>
               <h3>Kohinoor Business Hub</h3>
               <p>A four storey office building with a glass front and basement parking.</p>
               <span class="project-meta">Faisalabad, 2024</span>
+              <span class="project-more" aria-hidden="true">View details &rarr;</span>
             </div>
           </article>
 
-          <article class="project-card" data-category="interior">
+          <article class="project-card" data-category="interior" data-project="warm-minimal-living-room" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="projectModal" aria-label="View details for Warm Minimal Living Room">
             <div class="project-art art-interior-one" aria-hidden="true"><span class="art-shape"></span></div>
             <div class="project-body">
               <span class="project-tag">Interior</span>
               <h3>Warm Minimal Living Room</h3>
               <p>Oak panels, soft lighting and low furniture for a calm family space.</p>
               <span class="project-meta">Lahore, 2025</span>
+              <span class="project-more" aria-hidden="true">View details &rarr;</span>
             </div>
           </article>
 
-          <article class="project-card" data-category="residential">
+          <article class="project-card" data-category="residential" data-project="brick-courtyard-house" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="projectModal" aria-label="View details for Brick Courtyard House">
             <div class="project-art art-house-two" aria-hidden="true"><span class="art-shape"></span></div>
             <div class="project-body">
               <span class="project-tag">Residential</span>
               <h3>Brick Courtyard House</h3>
               <p>Exposed brick and deep verandas keep this home cool through summer.</p>
               <span class="project-meta">Multan, 2024</span>
+              <span class="project-more" aria-hidden="true">View details &rarr;</span>
             </div>
           </article>
 
-          <article class="project-card" data-category="commercial">
+          <article class="project-card" data-category="commercial" data-project="city-mart-retail-block" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="projectModal" aria-label="View details for City Mart Retail Block">
             <div class="project-art art-retail" aria-hidden="true"><span class="art-shape"></span></div>
             <div class="project-body">
               <span class="project-tag">Commercial</span>
               <h3>City Mart Retail Block</h3>
               <p>Ground floor shops with offices above and a wide, shaded walkway.</p>
               <span class="project-meta">Gujranwala, 2023</span>
+              <span class="project-more" aria-hidden="true">View details &rarr;</span>
             </div>
           </article>
 
-          <article class="project-card" data-category="interior">
+          <article class="project-card" data-category="interior" data-project="cafe-terracotta" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="projectModal" aria-label="View details for Cafe Terracotta">
             <div class="project-art art-interior-two" aria-hidden="true"><span class="art-shape"></span></div>
             <div class="project-body">
               <span class="project-tag">Interior</span>
               <h3>Cafe Terracotta</h3>
               <p>Arches, clay tones and hanging lights give this cafe its character.</p>
               <span class="project-meta">Islamabad, 2025</span>
+              <span class="project-more" aria-hidden="true">View details &rarr;</span>
             </div>
           </article>
         </div>
@@ -506,6 +512,21 @@
       <p>&copy; 2026 Studio Arham Architects</p>
     </div>
   </footer>
+
+
+  <div class="modal-backdrop" id="projectModalBackdrop" hidden>
+    <div class="project-modal" id="projectModal" role="dialog" aria-modal="true"
+         aria-labelledby="projectModalTitle" aria-describedby="projectModalDescription">
+      <button class="modal-close" id="projectModalClose" type="button" aria-label="Close project details">&times;</button>
+      <div class="modal-art" id="projectModalArt" aria-hidden="true"><span class="art-shape"></span></div>
+      <div class="modal-body">
+        <span class="project-tag" id="projectModalCategory"></span>
+        <h2 id="projectModalTitle"></h2>
+        <p class="modal-meta"><span id="projectModalLocation"></span> &middot; <span id="projectModalYear"></span></p>
+        <p class="modal-description" id="projectModalDescription"></p>
+      </div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
