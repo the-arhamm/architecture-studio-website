@@ -1,5 +1,5 @@
 // Studio Arham Architects demo website
-// Mobile menu, animated counters, project filter, project detail modal,
+// Mobile menu, animated counters, project filter and search, project detail modal,
 // cost estimator, FAQ accordion, testimonial slider, contact form.
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -79,29 +79,61 @@ function setupProjectFilter() {
   var buttons = document.querySelectorAll(".filter-btn");
   var cards = document.querySelectorAll(".project-card");
   var noResults = document.getElementById("noResults");
+  var searchInput = document.getElementById("projectSearch");
+  var resultCount = document.getElementById("projectResultCount");
   if (!buttons.length || !cards.length) return;
+
+  var activeFilter = "all";
+
+  function applyFilters() {
+    var query = searchInput ? searchInput.value.trim().toLowerCase() : "";
+    var visibleCount = 0;
+
+    cards.forEach(function (card) {
+      var matchesCategory =
+        activeFilter === "all" || card.getAttribute("data-category") === activeFilter;
+      var searchableText = (card.textContent + " " + card.getAttribute("data-category"))
+        .replace(/\s+/g, " ")
+        .toLowerCase();
+      var matchesSearch = !query || searchableText.indexOf(query) !== -1;
+      var matches = matchesCategory && matchesSearch;
+
+      card.classList.toggle("hidden", !matches);
+      if (matches) visibleCount++;
+    });
+
+    if (resultCount) {
+      resultCount.textContent =
+        "Showing " + visibleCount + " of " + cards.length +
+        (cards.length === 1 ? " project" : " projects");
+    }
+
+    if (noResults) {
+      noResults.hidden = visibleCount !== 0;
+      noResults.textContent = query
+        ? "No projects match your search. Try a different project, city or type."
+        : "No projects in this category yet.";
+    }
+  }
 
   buttons.forEach(function (button) {
     button.addEventListener("click", function () {
       buttons.forEach(function (btn) {
         btn.classList.remove("active");
+        btn.setAttribute("aria-pressed", "false");
       });
       button.classList.add("active");
-
-      var filter = button.getAttribute("data-filter");
-      var visibleCount = 0;
-
-      cards.forEach(function (card) {
-        var matches = filter === "all" || card.getAttribute("data-category") === filter;
-        card.classList.toggle("hidden", !matches);
-        if (matches) visibleCount++;
-      });
-
-      if (noResults) {
-        noResults.hidden = visibleCount !== 0;
-      }
+      button.setAttribute("aria-pressed", "true");
+      activeFilter = button.getAttribute("data-filter") || "all";
+      applyFilters();
     });
   });
+
+  if (searchInput) {
+    searchInput.addEventListener("input", applyFilters);
+  }
+
+  applyFilters();
 }
 
 function setupProjectModal() {

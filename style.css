@@ -558,7 +558,7 @@ h2 {
   justify-content: center;
   gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 36px;
+  margin-bottom: 22px;
 }
 
 .filter-btn {
@@ -582,6 +582,52 @@ h2 {
   background: var(--terracotta);
   border-color: var(--terracotta);
   color: var(--white);
+}
+
+.filter-btn:focus-visible {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+.project-search {
+  max-width: 520px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+
+.project-search label {
+  display: block;
+  margin-bottom: 8px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--charcoal-soft);
+}
+
+.project-search input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 0.97rem;
+}
+
+.project-search input:focus {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 1px;
+  border-color: var(--terracotta);
+}
+
+.project-result-count {
+  margin-top: 10px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 0.88rem;
+  color: var(--muted);
 }
 
 .projects-grid {

@@ -24,6 +24,7 @@ This is a portfolio project. The studio, its projects and its clients are made u
 - About section
 - Services. Residential design, commercial buildings, interior design and renovation
 - Projects section with six project cards and category filters
+- Project search that works with the category filters and shows how many projects match
 - Project detail modal. Select a card to see its category, location, year and description. Close it with the close button, a backdrop click or the Escape key. Cards work with the keyboard and focus returns to the card on close
 - Process section with four steps
 - Project cost estimator with a rough PKR range and input validation
