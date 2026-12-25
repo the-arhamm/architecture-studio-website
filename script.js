@@ -81,6 +81,9 @@ function setupProjectFilter() {
   var noResults = document.getElementById("noResults");
   var searchInput = document.getElementById("projectSearch");
   var resultCount = document.getElementById("projectResultCount");
+  var sortSelect = document.getElementById("projectSort");
+  var grid = document.getElementById("projectsGrid");
+  var originalOrder = Array.prototype.slice.call(cards);
   if (!buttons.length || !cards.length) return;
 
   var activeFilter = "all";
@@ -131,6 +134,34 @@ function setupProjectFilter() {
 
   if (searchInput) {
     searchInput.addEventListener("input", applyFilters);
+  }
+
+  function projectYear(card) {
+    var meta = card.querySelector(".project-meta");
+    var match = meta ? meta.textContent.match(/(\d{4})/) : null;
+    return match ? Number(match[1]) : 0;
+  }
+
+  function projectName(card) {
+    var title = card.querySelector("h3");
+    return title ? title.textContent.trim().toLowerCase() : "";
+  }
+
+  if (sortSelect && grid) {
+    sortSelect.addEventListener("change", function () {
+      var sorted = originalOrder.slice();
+      if (sortSelect.value === "newest") {
+        sorted.sort(function (a, b) { return projectYear(b) - projectYear(a); });
+      } else if (sortSelect.value === "oldest") {
+        sorted.sort(function (a, b) { return projectYear(a) - projectYear(b); });
+      } else if (sortSelect.value === "name") {
+        sorted.sort(function (a, b) {
+          return projectName(a) < projectName(b) ? -1 : 1;
+        });
+      }
+      sorted.forEach(function (card) { grid.appendChild(card); });
+      applyFilters();
+    });
   }
 
   applyFilters();
