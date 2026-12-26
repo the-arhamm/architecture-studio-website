@@ -917,6 +917,18 @@ h2 {
   background: var(--terracotta);
 }
 
+.slider-btn:focus-visible,
+.slider-dot:focus-visible {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slider-track {
+    transition: none;
+  }
+}
+
 /* Contact */
 
 .contact-grid {

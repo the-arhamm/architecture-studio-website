@@ -399,6 +399,7 @@ function setupFaq() {
 }
 
 function setupSlider() {
+  var slider = document.getElementById("testimonialSlider");
   var track = document.getElementById("sliderTrack");
   var prevBtn = document.getElementById("prevBtn");
   var nextBtn = document.getElementById("nextBtn");
@@ -408,15 +409,22 @@ function setupSlider() {
   var slides = track.children.length;
   var index = 0;
   var dots = [];
+  var autoTimer = null;
+  var resumeTimer = null;
+  var isHovering = false;
+  var hasFocus = false;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   if (dotsBox) {
     for (var i = 0; i < slides; i++) {
       var dot = document.createElement("button");
+      dot.type = "button";
       dot.className = "slider-dot";
       dot.setAttribute("aria-label", "Go to testimonial " + (i + 1));
       (function (slideIndex) {
         dot.addEventListener("click", function () {
           goTo(slideIndex);
+          pauseAfterInteraction();
         });
       })(i);
       dotsBox.appendChild(dot);
@@ -429,18 +437,89 @@ function setupSlider() {
     track.style.transform = "translateX(-" + index * 100 + "%)";
     dots.forEach(function (dot, i) {
       dot.classList.toggle("active", i === index);
+      if (i === index) {
+        dot.setAttribute("aria-current", "true");
+      } else {
+        dot.removeAttribute("aria-current");
+      }
     });
+  }
+
+  function canAutoAdvance() {
+    return slides > 1 && !isHovering && !hasFocus && !document.hidden && !reduceMotion.matches;
+  }
+
+  function stopAutoAdvance() {
+    if (autoTimer) {
+      window.clearInterval(autoTimer);
+      autoTimer = null;
+    }
+  }
+
+  function startAutoAdvance() {
+    stopAutoAdvance();
+    if (!canAutoAdvance()) return;
+    autoTimer = window.setInterval(function () {
+      goTo(index + 1);
+    }, 5000);
+  }
+
+  function pauseAfterInteraction() {
+    stopAutoAdvance();
+    if (resumeTimer) window.clearTimeout(resumeTimer);
+    resumeTimer = window.setTimeout(function () {
+      resumeTimer = null;
+      startAutoAdvance();
+    }, 10000);
   }
 
   prevBtn.addEventListener("click", function () {
     goTo(index - 1);
+    pauseAfterInteraction();
   });
 
   nextBtn.addEventListener("click", function () {
     goTo(index + 1);
+    pauseAfterInteraction();
   });
 
+  [slider, dotsBox].forEach(function (area) {
+    if (!area) return;
+    area.addEventListener("mouseenter", function () {
+      isHovering = true;
+      stopAutoAdvance();
+    });
+    area.addEventListener("mouseleave", function () {
+      isHovering = false;
+      if (!resumeTimer) startAutoAdvance();
+    });
+    area.addEventListener("focusin", function () {
+      hasFocus = true;
+      stopAutoAdvance();
+    });
+    area.addEventListener("focusout", function (event) {
+      if (!area.contains(event.relatedTarget)) {
+        hasFocus = false;
+        if (!resumeTimer) startAutoAdvance();
+      }
+    });
+    area.addEventListener("touchstart", pauseAfterInteraction, { passive: true });
+  });
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      stopAutoAdvance();
+    } else if (!resumeTimer) {
+      startAutoAdvance();
+    }
+  });
+
+  if (reduceMotion.addEventListener) {
+    reduceMotion.addEventListener("change", startAutoAdvance);
+  }
+
   goTo(0);
+  startAutoAdvance();
 }
 
 function setupContactForm() {

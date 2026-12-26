@@ -29,7 +29,7 @@ This is a portfolio project. The studio, its projects and its clients are made u
 - Process section with four steps
 - Project cost estimator with a rough PKR range and input validation
 - FAQ section with an accessible accordion, one answer open at a time
-- Testimonials slider with previous and next buttons
+- Testimonials slider with previous and next buttons, dots and auto-advance every 5 seconds. It pauses on hover, keyboard focus and manual use
 - Contact form with validation and a success message
 - Footer with the demo note
 
