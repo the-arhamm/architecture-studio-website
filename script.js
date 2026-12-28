@@ -306,6 +306,10 @@ function setupEstimator() {
   var result = document.getElementById("estimateResult");
   var rangeEl = document.getElementById("estimateRange");
   var detailEl = document.getElementById("estimateDetail");
+  var copyBtn = document.getElementById("copyEstimateBtn");
+  var copyStatus = document.getElementById("copyEstimateStatus");
+  var currentEstimateText = "";
+  var copyResetTimer = null;
 
   // Rough demo rates in PKR per square foot.
   var rates = {
@@ -345,12 +349,90 @@ function setupEstimator() {
     return setError(areaInput, "estimateAreaError", "");
   }
 
-  typeInput.addEventListener("change", validateType);
+  function setCopyStatus(message) {
+    if (copyStatus) copyStatus.textContent = message;
+  }
+
+  function clearCurrentEstimate(message) {
+    currentEstimateText = "";
+    if (copyBtn) {
+      copyBtn.disabled = true;
+      copyBtn.textContent = "Copy estimate";
+    }
+    if (copyResetTimer) {
+      window.clearTimeout(copyResetTimer);
+      copyResetTimer = null;
+    }
+    setCopyStatus(message || "");
+  }
+
+  function fallbackCopy(text) {
+    var textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    textarea.setSelectionRange(0, textarea.value.length);
+    var copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch (error) {
+      copied = false;
+    }
+    document.body.removeChild(textarea);
+    return copied;
+  }
+
+  function confirmCopied() {
+    setCopyStatus("Estimate copied to clipboard.");
+    if (!copyBtn) return;
+    copyBtn.textContent = "Copied";
+    if (copyResetTimer) window.clearTimeout(copyResetTimer);
+    copyResetTimer = window.setTimeout(function () {
+      copyBtn.textContent = "Copy estimate";
+      copyResetTimer = null;
+    }, 2000);
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      if (!currentEstimateText) return;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(currentEstimateText).then(confirmCopied, function () {
+          if (fallbackCopy(currentEstimateText)) {
+            confirmCopied();
+          } else {
+            setCopyStatus("Copy is not available here. The estimate above can be copied manually.");
+          }
+        });
+      } else if (fallbackCopy(currentEstimateText)) {
+        confirmCopied();
+      } else {
+        setCopyStatus("Copy is not available here. The estimate above can be copied manually.");
+      }
+    });
+  }
+
+  typeInput.addEventListener("change", function () {
+    validateType();
+    if (currentEstimateText) {
+      clearCurrentEstimate("Inputs changed. Estimate again before copying.");
+    }
+  });
+  areaInput.addEventListener("input", function () {
+    if (currentEstimateText) {
+      clearCurrentEstimate("Inputs changed. Estimate again before copying.");
+    }
+  });
   areaInput.addEventListener("blur", validateArea);
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     result.hidden = true;
+    clearCurrentEstimate("");
 
     var checks = [validateType(), validateArea()];
     if (!checks.every(Boolean)) {
@@ -369,6 +451,16 @@ function setupEstimator() {
       rate.label + " project, " + area.toLocaleString("en-PK") +
       " square feet at " + money.format(rate.low) + " to " +
       money.format(rate.high) + " per square foot.";
+    currentEstimateText = [
+      "Studio Arham Architects - Project cost estimate",
+      "Project type: " + rate.label,
+      "Covered area: " + area.toLocaleString("en-PK") + " square feet",
+      "Rate: " + money.format(rate.low) + " to " + money.format(rate.high) + " per square foot",
+      "Estimated range: " + rangeEl.textContent,
+      "Rough demo estimate only. Not a quotation."
+    ].join("\n");
+    if (copyBtn) copyBtn.disabled = false;
+    setCopyStatus("");
     result.hidden = false;
   });
 }

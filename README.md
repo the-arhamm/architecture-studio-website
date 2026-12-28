@@ -27,7 +27,7 @@ This is a portfolio project. The studio, its projects and its clients are made u
 - Project search that works with the category filters and shows how many projects match
 - Project detail modal. Select a card to see its category, location, year and description. Close it with the close button, a backdrop click or the Escape key. Cards work with the keyboard and focus returns to the card on close
 - Process section with four steps
-- Project cost estimator with a rough PKR range and input validation
+- Project cost estimator with a rough PKR range, input validation and a Copy estimate button that copies the inputs and range as plain text
 - FAQ section with an accessible accordion, one answer open at a time
 - Testimonials slider with previous and next buttons, dots and auto-advance every 5 seconds. It pauses on hover, keyboard focus and manual use
 - Contact form with validation and a success message
