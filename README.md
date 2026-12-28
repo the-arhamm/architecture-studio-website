@@ -20,6 +20,7 @@ This is a portfolio project. The studio, its projects and its clients are made u
 ## What it has
 
 - Sticky header with a mobile menu
+- Dark mode toggle in the header. The choice is saved in the browser and the site follows your system setting on the first visit
 - Hero section with stats counters that animate on scroll
 - About section
 - Services. Residential design, commercial buildings, interior design and renovation

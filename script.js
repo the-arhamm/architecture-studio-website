@@ -3,6 +3,7 @@
 // cost estimator, FAQ accordion, testimonial slider, contact form.
 
 document.addEventListener("DOMContentLoaded", function () {
+  setupThemeToggle();
   setupMobileMenu();
   setupCounters();
   setupProjectFilter();
@@ -12,6 +13,40 @@ document.addEventListener("DOMContentLoaded", function () {
   setupSlider();
   setupContactForm();
 });
+
+function setupThemeToggle() {
+  var toggle = document.getElementById("themeToggle");
+  if (!toggle) return;
+  var icon = toggle.querySelector(".theme-toggle-icon");
+  var label = toggle.querySelector(".theme-toggle-label");
+
+  function isDark() {
+    return document.documentElement.getAttribute("data-theme") === "dark";
+  }
+
+  function render() {
+    var dark = isDark();
+    toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+    toggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    if (icon) icon.innerHTML = dark ? "&#9728;" : "&#9790;";
+    if (label) label.textContent = dark ? "Light" : "Dark";
+  }
+
+  toggle.addEventListener("click", function () {
+    var next = isDark() ? "light" : "dark";
+    if (next === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+    try {
+      localStorage.setItem("studio-arham-theme", next);
+    } catch (e) {}
+    render();
+  });
+
+  render();
+}
 
 function setupMobileMenu() {
   var toggle = document.getElementById("menuToggle");
