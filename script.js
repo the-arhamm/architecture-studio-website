@@ -117,6 +117,7 @@ function setupProjectFilter() {
   var searchInput = document.getElementById("projectSearch");
   var resultCount = document.getElementById("projectResultCount");
   var sortSelect = document.getElementById("projectSort");
+  var clearButton = document.getElementById("clearProjectFilters");
   var grid = document.getElementById("projectsGrid");
   var originalOrder = Array.prototype.slice.call(cards);
   if (!buttons.length || !cards.length) return;
@@ -152,6 +153,11 @@ function setupProjectFilter() {
         ? "No projects match your search. Try a different project, city or type."
         : "No projects in this category yet.";
     }
+
+    if (clearButton) {
+      var hasSort = sortSelect && sortSelect.value !== "featured";
+      clearButton.hidden = !(query || activeFilter !== "all" || hasSort);
+    }
   }
 
   buttons.forEach(function (button) {
@@ -169,6 +175,24 @@ function setupProjectFilter() {
 
   if (searchInput) {
     searchInput.addEventListener("input", applyFilters);
+  }
+
+  if (clearButton) {
+    clearButton.addEventListener("click", function () {
+      activeFilter = "all";
+      buttons.forEach(function (btn) {
+        var isAll = btn.getAttribute("data-filter") === "all";
+        btn.classList.toggle("active", isAll);
+        btn.setAttribute("aria-pressed", isAll ? "true" : "false");
+      });
+      if (searchInput) searchInput.value = "";
+      if (sortSelect) sortSelect.value = "featured";
+      if (grid) {
+        originalOrder.forEach(function (card) { grid.appendChild(card); });
+      }
+      applyFilters();
+      if (searchInput) searchInput.focus();
+    });
   }
 
   function projectYear(card) {

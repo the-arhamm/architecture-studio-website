@@ -646,6 +646,21 @@ h2 {
   color: var(--muted);
 }
 
+.clear-filters-btn {
+  margin-top: 12px;
+  padding: 9px 18px;
+  font-size: 0.9rem;
+}
+
+.clear-filters-btn[hidden] {
+  display: none;
+}
+
+.clear-filters-btn:focus-visible {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
