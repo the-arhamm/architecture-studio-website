@@ -1,6 +1,6 @@
 // Studio Arham Architects demo website
 // Mobile menu, animated counters, project filter and search, project detail modal,
-// cost estimator, FAQ accordion, testimonial slider, contact form.
+// cost estimator, FAQ accordion, testimonial slider, contact form, back to top button.
 
 document.addEventListener("DOMContentLoaded", function () {
   setupThemeToggle();
@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", function () {
   setupFaq();
   setupSlider();
   setupContactForm();
+  setupBackToTop();
 });
 
 function setupThemeToggle() {
@@ -740,5 +741,21 @@ function setupContactForm() {
 
     success.hidden = false;
     form.reset();
+  });
+}
+
+function setupBackToTop() {
+  var button = document.getElementById("backToTop");
+  if (!button) return;
+
+  function toggleButton() {
+    button.hidden = window.scrollY <= 400;
+  }
+
+  window.addEventListener("scroll", toggleButton, { passive: true });
+  toggleButton();
+
+  button.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 }

@@ -1658,3 +1658,34 @@ body.modal-open {
   color: #f2a49d;
   border-color: #f2a49d;
 }
+
+/* Back to top button. It appears after scrolling down a little. */
+.back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: var(--terracotta);
+  color: #ffffff;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  z-index: 900;
+}
+
+.back-to-top[hidden] {
+  display: none;
+}
+
+.back-to-top:hover {
+  background: var(--terracotta-dark);
+}
+
+.back-to-top:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}

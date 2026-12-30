@@ -34,6 +34,7 @@ This is a portfolio project. The studio, its projects and its clients are made u
 - Testimonials slider with previous and next buttons, dots and auto-advance every 5 seconds. It pauses on hover, keyboard focus and manual use
 - Contact form with validation and a success message
 - Footer with the demo note
+- Back to top button that appears after scrolling
 
 ## How to run
 
