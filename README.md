@@ -28,6 +28,7 @@ This is a portfolio project. The studio, its projects and its clients are made u
 - Project search that works with the category filters and shows how many projects match
 - Clear search and filters button that resets the category, search and sort in one click. It only appears when something has been changed
 - Project detail modal. Select a card to see its category, location, year and description. Close it with the close button, a backdrop click or the Escape key. Cards work with the keyboard and focus returns to the card on close
+- Copy project details button in the project modal, copying the title, category, location, year and description as plain text
 - Process section with four steps
 - Project cost estimator with a rough PKR range, input validation and a Copy estimate button that copies the inputs and range as plain text
 - FAQ section with an accessible accordion, one answer open at a time

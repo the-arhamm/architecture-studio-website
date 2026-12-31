@@ -1544,6 +1544,29 @@ body.modal-open {
 .modal-description {
   color: var(--muted);
 }
+.modal-copy {
+  margin-top: 18px;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--terracotta);
+  background: transparent;
+  color: var(--terracotta-dark);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+.modal-copy:hover {
+  background: var(--cream);
+}
+.modal-copy:focus-visible {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 2px;
+}
+.modal-copy-status {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
 
 @media (max-width: 720px) {
   .modal-backdrop {

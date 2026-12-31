@@ -237,6 +237,8 @@ function setupProjectModal() {
   var locationEl = document.getElementById("projectModalLocation");
   var yearEl = document.getElementById("projectModalYear");
   var descriptionEl = document.getElementById("projectModalDescription");
+  var copyBtn = document.getElementById("projectModalCopy");
+  var copyStatus = document.getElementById("projectModalCopyStatus");
   var cards = document.querySelectorAll(".project-card[data-project]");
   if (!backdrop || !modal || !closeBtn || !cards.length) return;
 
@@ -286,6 +288,7 @@ function setupProjectModal() {
   };
 
   var lastCard = null;
+  var currentProject = null;
 
   function isOpen() {
     return !backdrop.hidden;
@@ -296,6 +299,9 @@ function setupProjectModal() {
     if (!project) return;
 
     lastCard = card;
+    currentProject = project;
+    if (copyStatus) copyStatus.textContent = "";
+    if (copyBtn) copyBtn.textContent = "Copy project details";
     titleEl.textContent = project.title;
     categoryEl.textContent = project.category;
     locationEl.textContent = project.location;
@@ -338,6 +344,39 @@ function setupProjectModal() {
 
   closeBtn.addEventListener("click", closeModal);
 
+  // Copy the open project as plain text, ready to paste anywhere.
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      if (!currentProject) return;
+      var text = currentProject.title + "\n" +
+        currentProject.category + " - " + currentProject.location +
+        " - " + currentProject.year + "\n" + currentProject.description;
+      function done(ok) {
+        if (copyStatus) {
+          copyStatus.textContent = ok
+            ? "Project details copied."
+            : "Copy failed. Your browser blocked it.";
+        }
+        copyBtn.textContent = ok ? "Copied" : "Copy project details";
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          function () { done(true); },
+          function () { done(false); }
+        );
+      } else {
+        var area = document.createElement("textarea");
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        var copied = false;
+        try { copied = document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(area);
+        done(copied);
+      }
+    });
+  }
+
   backdrop.addEventListener("click", function (event) {
     if (event.target === backdrop) closeModal();
   });
@@ -349,10 +388,18 @@ function setupProjectModal() {
       event.preventDefault();
       closeModal();
     } else if (event.key === "Tab") {
-      // The close button is the only focusable element in the modal,
-      // so keep focus on it while the modal is open.
+      // Keep focus inside the modal. It cycles between the close
+      // button and the copy button while the modal is open.
       event.preventDefault();
-      closeBtn.focus();
+      if (copyBtn && document.activeElement === closeBtn && !event.shiftKey) {
+        copyBtn.focus();
+      } else if (copyBtn && document.activeElement === copyBtn && event.shiftKey) {
+        closeBtn.focus();
+      } else if (event.shiftKey) {
+        (copyBtn || closeBtn).focus();
+      } else {
+        closeBtn.focus();
+      }
     }
   });
 }
