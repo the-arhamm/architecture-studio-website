@@ -1712,3 +1712,135 @@ body.modal-open {
   outline: 2px solid var(--terracotta);
   outline-offset: 2px;
 }
+
+/* Print project list button, beside the clear filters button. */
+.print-projects-btn {
+  margin-top: 12px;
+  margin-left: 8px;
+  padding: 9px 18px;
+  font-size: 0.9rem;
+}
+
+.print-projects-btn:focus-visible {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+/* Printed project list: name, city, year and category only.
+   Filtered out cards stay hidden, so the list matches what is on show. */
+@media print {
+  @page {
+    margin: 18mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  .site-header,
+  main > section:not(#projects),
+  .site-footer,
+  .modal-backdrop,
+  .back-to-top,
+  .filter-bar,
+  .project-search,
+  #projects .section-lead,
+  .project-art,
+  .project-body p,
+  .project-more {
+    display: none !important;
+  }
+
+  #projects {
+    padding: 0;
+    background: #ffffff !important;
+  }
+
+  #projects .container {
+    width: 100%;
+    max-width: none;
+  }
+
+  #projects .container::before {
+    content: "Studio Arham Architects";
+    display: block;
+    margin-bottom: 4px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #111111;
+  }
+
+  #projects .container::after {
+    content: "Demo website for a fictional studio. Built for portfolio purposes only. No real business is represented here.";
+    display: block;
+    margin-top: 18px;
+    font-size: 0.8rem;
+    color: #444444;
+  }
+
+  #projects .eyebrow,
+  #projects h2 {
+    text-align: left;
+    color: #111111 !important;
+  }
+
+  #projects h2 {
+    margin-bottom: 16px;
+  }
+
+  .projects-grid {
+    display: block;
+    border-top: 2px solid #111111;
+  }
+
+  .project-card {
+    background: #ffffff !important;
+    border: none;
+    border-bottom: 1px solid #cccccc;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+    break-inside: avoid;
+  }
+
+  .project-card.hidden {
+    display: none !important;
+  }
+
+  .project-body {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    align-items: center;
+    column-gap: 16px;
+    padding: 10px 0;
+  }
+
+  .project-body h3 {
+    order: 1;
+    margin: 0;
+    font-size: 1rem;
+    color: #111111 !important;
+  }
+
+  .project-tag {
+    order: 2;
+    color: #333333 !important;
+  }
+
+  .project-meta {
+    order: 3;
+    text-align: right;
+    color: #111111 !important;
+  }
+
+  .no-results {
+    text-align: left;
+    color: #111111;
+    padding: 16px 0;
+  }
+}

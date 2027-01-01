@@ -1,12 +1,14 @@
 // Studio Arham Architects demo website
 // Mobile menu, animated counters, project filter and search, project detail modal,
-// cost estimator, FAQ accordion, testimonial slider, contact form, back to top button.
+// cost estimator, FAQ accordion, testimonial slider, contact form, back to top button,
+// print project list.
 
 document.addEventListener("DOMContentLoaded", function () {
   setupThemeToggle();
   setupMobileMenu();
   setupCounters();
   setupProjectFilter();
+  setupPrintProjectList();
   setupProjectModal();
   setupEstimator();
   setupFaq();
@@ -227,7 +229,17 @@ function setupProjectFilter() {
   applyFilters();
 }
 
+function setupPrintProjectList() {
+  var button = document.getElementById("printProjectList");
+  if (!button) return;
+
+  button.addEventListener("click", function () {
+    window.print();
+  });
+}
+
 function setupProjectModal() {
+
   var backdrop = document.getElementById("projectModalBackdrop");
   var modal = document.getElementById("projectModal");
   var closeBtn = document.getElementById("projectModalClose");

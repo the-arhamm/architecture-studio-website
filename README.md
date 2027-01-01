@@ -27,6 +27,7 @@ This is a portfolio project. The studio, its projects and its clients are made u
 - Projects section with six project cards and category filters
 - Project search that works with the category filters and shows how many projects match
 - Clear search and filters button that resets the category, search and sort in one click. It only appears when something has been changed
+- Print project list button. It prints a clean list of the projects on show, with name, city, year and category only
 - Project detail modal. Select a card to see its category, location, year and description. Close it with the close button, a backdrop click or the Escape key. Cards work with the keyboard and focus returns to the card on close
 - Copy project details button in the project modal, copying the title, category, location, year and description as plain text
 - Process section with four steps
