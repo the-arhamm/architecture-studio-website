@@ -661,6 +661,16 @@ h2 {
   outline-offset: 2px;
 }
 
+.project-category-count {
+  margin: -18px 0 24px;
+  text-align: center;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: var(--charcoal-soft);
+}
+
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1746,6 +1756,7 @@ body.modal-open {
   .back-to-top,
   .filter-bar,
   .project-search,
+  .project-category-count,
   #projects .section-lead,
   .project-art,
   .project-body p,

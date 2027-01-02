@@ -119,6 +119,7 @@ function setupProjectFilter() {
   var noResults = document.getElementById("noResults");
   var searchInput = document.getElementById("projectSearch");
   var resultCount = document.getElementById("projectResultCount");
+  var categoryCount = document.getElementById("projectCategoryCount");
   var sortSelect = document.getElementById("projectSort");
   var clearButton = document.getElementById("clearProjectFilters");
   var grid = document.getElementById("projectsGrid");
@@ -130,6 +131,7 @@ function setupProjectFilter() {
   function applyFilters() {
     var query = searchInput ? searchInput.value.trim().toLowerCase() : "";
     var visibleCount = 0;
+    var categoryCounts = { residential: 0, commercial: 0, interior: 0 };
 
     cards.forEach(function (card) {
       var matchesCategory =
@@ -141,13 +143,26 @@ function setupProjectFilter() {
       var matches = matchesCategory && matchesSearch;
 
       card.classList.toggle("hidden", !matches);
-      if (matches) visibleCount++;
+      if (matches) {
+        visibleCount++;
+        var category = card.getAttribute("data-category");
+        if (categoryCounts.hasOwnProperty(category)) {
+          categoryCounts[category]++;
+        }
+      }
     });
 
     if (resultCount) {
       resultCount.textContent =
         "Showing " + visibleCount + " of " + cards.length +
         (cards.length === 1 ? " project" : " projects");
+    }
+
+    if (categoryCount) {
+      categoryCount.textContent =
+        "Residential " + categoryCounts.residential +
+        " \u00B7 Commercial " + categoryCounts.commercial +
+        " \u00B7 Interior " + categoryCounts.interior;
     }
 
     if (noResults) {
